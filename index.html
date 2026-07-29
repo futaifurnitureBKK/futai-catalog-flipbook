@@ -191,13 +191,13 @@
 
 <script>
 (function(){
-  var TOTAL_PAGES = 35;
-  var MAX_SPREAD = Math.floor((TOTAL_PAGES-1)/2); // 17
+  var TOTAL_PAGES = 40;
+  var MAX_SPREAD = Math.ceil((TOTAL_PAGES-1)/2);
   var pad = function(n){ return (n<10?'0':'')+n; };
   var srcFor = function(n){ return 'pages/page-' + pad(n) + '.jpg'; };
 
   function leftPageOf(i){ return i===0 ? 0 : i*2; }
-  function rightPageOf(i){ return i*2+1; }
+  function rightPageOf(i){ var p = i*2+1; return p<=TOTAL_PAGES ? p : 0; }
 
   var slotLeft = document.getElementById('slotLeft');
   var slotRight = document.getElementById('slotRight');
@@ -239,8 +239,9 @@
 
   function updateUI(){
     var l = leftPageOf(spreadIndex), r = rightPageOf(spreadIndex);
-    pagenumEl.textContent = (l===0 ? 'ปก' : (l + '–' + r)) + ' / ' + TOTAL_PAGES;
-    progressFill.style.width = (r/TOTAL_PAGES*100) + '%';
+    var label = l===0 ? 'ปก' : (r===0 ? String(l) : (l + '–' + r));
+    pagenumEl.textContent = label + ' / ' + TOTAL_PAGES;
+    progressFill.style.width = ((r||l)/TOTAL_PAGES*100) + '%';
     document.getElementById('prevBtn').disabled = spreadIndex<=0 || animating;
     document.getElementById('nextBtn').disabled = spreadIndex>=MAX_SPREAD || animating;
     document.getElementById('firstBtn').disabled = spreadIndex<=0 || animating;
